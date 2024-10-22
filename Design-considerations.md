@@ -13,12 +13,15 @@ The requested combination is audited as a full set of the base image deployment,
 ### Extensions may fall out of sync
 This responsibility is again offloaded to the [plugin system]. When updating the base image, or the set of extensions being layered on top, all installed plugins are summoned to audit the combination and give their approval.
 
+### Stuff happens
+One advantage of `ostree-sysext` over `rpm-ostree` for instance, is that extensions being layered at run time, in the event that boot fails, `ostree-sysext` can fall back to not loading extensions, leaving the user with a pristine base image.
+
 ## Boot persistence
 [UAPI system extensions](https://uapi-group.org/specifications/specs/extension_image/) can be applied on boot, but given that `ostree-sysext` uses the volatile `/run/extensions` deployment space, the set of system extensions that it defines does not exist on boot.
 
 To this end, an OSTree commit representing the combination of system extensions, as well as the resulting _state files_, is stored in `/ostree/deploy/<osname>/extensions/deploy`, and loaded by the initramfs on boot.
 
-Additionally, the `ostree-sysext=...` kernel argument can be used to specify a specific extensions set, in order to secure it against a UKI for instance.
+Additionally, the extension set to be loaded on boot is bound to a specific OSTree deployment via a symbolic link in `/ostree/deploy/<osname>/deploy/<hash>.<0 or 1>.extensions`
 
 
 [plugin system]: https://github.com/Thesola10/ostree-sysext/#Plugins
