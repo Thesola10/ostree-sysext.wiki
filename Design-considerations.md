@@ -13,6 +13,8 @@ The requested combination is audited as a full set of the base image deployment,
 ### Extensions may fall out of sync
 This responsibility is again offloaded to the [plugin system]. When updating the base image, or the set of extensions being layered on top, all installed plugins are summoned to audit the combination and give their approval.
 
+The intent being that distro-agnostic system extensions can be distributed, such as software that installs into `/opt`, and those may not need to be checked for conflicts.
+
 ### Stuff happens
 One advantage of `ostree-sysext` over `rpm-ostree` for instance, is that extensions being layered at run time, in the event that boot fails, `ostree-sysext` can fall back to not loading extensions, leaving the user with a pristine base image.
 
