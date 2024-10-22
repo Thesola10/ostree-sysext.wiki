@@ -48,6 +48,9 @@ The `/run/ostree/extensions` directory is captured into an OSTree commit ref: `o
 
 Our new commit is checked out to `/run/ostree/extensions` on the **host system**. This has the effect of updating stateful files built above.
 
+> [!IMPORTANT]
+> The implementation details for this are subject to change. One approach would be to consider `/run/ostree/extensions/state` as a system extension in and of itself.
+
 Symbolic links (or `composefs` mount points) under `/run/extensions` are updated to reflect the new extension set.
 
 ### 6. Refreshing `systemd-sysext`
