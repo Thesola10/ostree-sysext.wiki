@@ -1,0 +1,1 @@
+This wiki aims to outline design characteristics for `ostree-sysext`, and how it alters the boot process.
