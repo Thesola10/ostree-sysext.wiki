@@ -17,3 +17,5 @@ State commits are deployed under `/ostree/deploy/<os-name>/extensions/<commit-ha
 
 ### Builder
 An importable Python module, invoked by `ostree-sysext` when upgrading a locally-created extension.
+
+Builders are searched for under `/usr/lib/ostree-sysext/builders`.
